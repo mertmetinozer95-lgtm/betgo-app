@@ -202,12 +202,11 @@
         <table class="w-full text-xs sm:text-sm text-left">
           <thead class="text-xs text-slate-400 border-b border-slate-800">
             <tr>
-              <th class="px-1.5 py-2">#</th>
-              <th class="px-1.5 py-2">Saat</th>
-              <th class="px-2 py-2">Maç</th>
-              <th class="px-2 py-2 text-center">1 / X / 2 Seçim</th>
-              <th class="px-2 py-2">Arşiv Form / Güç</th>
-              <th class="px-2 py-2 text-center">Detay</th>
+              <th class="px-1 py-2 w-6">#</th>
+              <th class="px-1 py-2 w-11">Saat</th>
+              <th class="px-1.5 py-2">Maç</th>
+              <th class="px-1 py-2 text-center">1 / X / 2</th>
+              <th class="px-1 py-2 text-center w-12">Form</th>
             </tr>
           </thead>
           <tbody id="stTablo" class="divide-y divide-slate-800/70"></tbody>
@@ -1106,7 +1105,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-17-v17";
+    const BULTEN_VER = "2026-12-17-v18";
 
     function loadCustomState() {
       try {
@@ -2184,20 +2183,20 @@
 
     // === Spor Toto & İddaa Bülteni ===
     const SPOR_TOTO_DATA = [
-      { no: 1, dt: "18.12 20:00", lig: "Trendyol Süper Lig", home: "Amed Sportif Faaliyetler", away: "Göztepe", aHome: "Amed", aAway: "Goztepe" },
+      { no: 1, dt: "18.12 20:00", lig: "Trendyol Süper Lig", home: "Amedspor", away: "Göztepe", aHome: "Amed", aAway: "Goztepe" },
       { no: 2, dt: "18.12 20:00", lig: "Trendyol Süper Lig", home: "Kasımpaşa", away: "Fenerbahçe", aHome: "Kasimpasa", aAway: "Fenerbahce" },
-      { no: 3, dt: "19.12 13:30", lig: "Trendyol Süper Lig", home: "Tümosan Konyaspor", away: "ikas Eyüpspor", aHome: "Konyaspor", aAway: "Eyupspor" },
-      { no: 4, dt: "19.12 16:00", lig: "Trendyol Süper Lig", home: "Rams Başakşehir", away: "Erzurumspor FK", aHome: "Buyuksehyr", aAway: "Erzurum BB" },
-      { no: 5, dt: "19.12 19:00", lig: "Trendyol Süper Lig", home: "Galatasaray", away: "Corendon Alanyaspor", aHome: "Galatasaray", aAway: "Alanyaspor" },
-      { no: 6, dt: "20.12 13:30", lig: "Trendyol Süper Lig", home: "Gençlerbirliği", away: "Arca Çorum FK", aHome: "Genclerbirligi", aAway: "Corum" },
-      { no: 7, dt: "20.12 16:00", lig: "Trendyol Süper Lig", home: "Samsunspor", away: "Gaziantep FK", aHome: "Samsunspor", aAway: "Gaziantep" },
-      { no: 8, dt: "20.12 19:00", lig: "Trendyol Süper Lig", home: "Beşiktaş", away: "Çaykur Rizespor", aHome: "Besiktas", aAway: "Rizespor" },
+      { no: 3, dt: "19.12 13:30", lig: "Trendyol Süper Lig", home: "Konyaspor", away: "Eyüpspor", aHome: "Konyaspor", aAway: "Eyupspor" },
+      { no: 4, dt: "19.12 16:00", lig: "Trendyol Süper Lig", home: "Başakşehir", away: "Erzurumspor", aHome: "Buyuksehyr", aAway: "Erzurum BB" },
+      { no: 5, dt: "19.12 19:00", lig: "Trendyol Süper Lig", home: "Galatasaray", away: "Alanyaspor", aHome: "Galatasaray", aAway: "Alanyaspor" },
+      { no: 6, dt: "20.12 13:30", lig: "Trendyol Süper Lig", home: "Gençlerbirliği", away: "Çorum FK", aHome: "Genclerbirligi", aAway: "Corum" },
+      { no: 7, dt: "20.12 16:00", lig: "Trendyol Süper Lig", home: "Samsunspor", away: "Gaziantep", aHome: "Samsunspor", aAway: "Gaziantep" },
+      { no: 8, dt: "20.12 19:00", lig: "Trendyol Süper Lig", home: "Beşiktaş", away: "Rizespor", aHome: "Besiktas", aAway: "Rizespor" },
       { no: 9, dt: "21.12 20:00", lig: "Trendyol Süper Lig", home: "Trabzonspor", away: "Kocaelispor", aHome: "Trabzonspor", aAway: "Kocaelispor" },
-      { no: 10, dt: "19.12 17:30", lig: "Almanya Bundesliga", home: "B. Leverkusen", away: "Eintracht Frankfurt", aHome: "Leverkusen", aAway: "Ein Frankfurt" },
+      { no: 10, dt: "19.12 17:30", lig: "Almanya Bundesliga", home: "B. Leverkusen", away: "E. Frankfurt", aHome: "Leverkusen", aAway: "Ein Frankfurt" },
       { no: 11, dt: "19.12 20:30", lig: "Almanya Bundesliga", home: "Leipzig", away: "B. Dortmund", aHome: "RB Leipzig", aAway: "Dortmund" },
       { no: 12, dt: "19.12 20:30", lig: "İngiltere Premier Lig", home: "Liverpool", away: "Tottenham", aHome: "Liverpool", aAway: "Tottenham" },
-      { no: 13, dt: "20.12 19:30", lig: "İngiltere Premier Lig", home: "Arsenal", away: "Manchester United", aHome: "Arsenal", aAway: "Man United" },
-      { no: 14, dt: "19.12 20:00", lig: "İtalya Serie A", home: "AC Milan", away: "Como 1907", aHome: "Milan", aAway: "Como" },
+      { no: 13, dt: "20.12 19:30", lig: "İngiltere Premier Lig", home: "Arsenal", away: "Man United", aHome: "Arsenal", aAway: "Man United" },
+      { no: 14, dt: "19.12 20:00", lig: "İtalya Serie A", home: "AC Milan", away: "Como", aHome: "Milan", aAway: "Como" },
       { no: 15, dt: "19.12 22:45", lig: "İtalya Serie A", home: "AS Roma", away: "Juventus", aHome: "Roma", aAway: "Juventus" }
     ];
 
@@ -2907,34 +2906,20 @@
         tbody.innerHTML = SPOR_TOTO_DATA.map(m => {
           const sel = stPicks[m.no] || [];
           const btnCls = (opt) => sel.includes(opt)
-            ? "st-opt px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 cursor-pointer"
-            : "st-opt px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer";
-
-          let formHtml = '<span class="text-slate-500 text-xs">Arşiv yok</span>';
-          try {
-            if (typeof getTeamStats === "function") {
-              const hs = getTeamStats(m.aHome);
-              const as = getTeamStats(m.aAway);
-              const hTxt = (hs && hs.n > 0) ? `${(hs.badges || []).join("")} (${Number(hs.avgGf || 0).toFixed(1)}G)` : "Kayıt yok";
-              const aTxt = (as && as.n > 0) ? `${(as.badges || []).join("")} (${Number(as.avgGf || 0).toFixed(1)}G)` : "Kayıt yok";
-              if ((hs && hs.n > 0) || (as && as.n > 0)) {
-                formHtml = `<div class="text-[11px] leading-tight"><div><span class="text-emerald-300 font-semibold">${m.aHome}</span>: ${hTxt}</div><div><span class="text-sky-300 font-semibold">${m.aAway}</span>: ${aTxt}</div></div>`;
-              }
-            }
-          } catch (e) {}
+            ? "st-opt px-2 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 cursor-pointer"
+            : "st-opt px-2 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer";
 
           const [dPart, tPart] = (m.dt || "").split(" ");
           return `<tr class="hover:bg-slate-900/60">
-            <td class="px-1.5 py-2 font-bold text-amber-300">${m.no}</td>
-            <td class="px-1.5 py-2 font-mono text-[10px] leading-tight text-slate-300 whitespace-nowrap"><div>${dPart || ""}</div><div class="text-slate-400">${tPart || ""}</div></td>
-            <td class="px-2 py-2 font-semibold text-white whitespace-nowrap">${m.home} - ${m.away}</td>
-            <td class="px-2 py-2 text-center whitespace-nowrap space-x-1">
+            <td class="px-1 py-2 font-bold text-amber-300 text-[11px]">${m.no}</td>
+            <td class="px-1 py-2 font-mono text-[10px] leading-tight text-slate-300 whitespace-nowrap"><div>${dPart || ""}</div><div class="text-slate-400">${tPart || ""}</div></td>
+            <td class="px-1.5 py-2 text-[11px] leading-tight font-semibold text-white"><div>${m.home}</div><div class="text-slate-300">${m.away}</div></td>
+            <td class="px-1 py-2 text-center whitespace-nowrap space-x-0.5">
               <button type="button" data-no="${m.no}" data-opt="1" class="${btnCls("1")}">1</button>
               <button type="button" data-no="${m.no}" data-opt="X" class="${btnCls("X")}">X</button>
               <button type="button" data-no="${m.no}" data-opt="2" class="${btnCls("2")}">2</button>
             </td>
-            <td class="px-2 py-2">${formHtml}</td>
-            <td class="px-2 py-2 text-center">
+            <td class="px-1 py-2 text-center">
               <button type="button" data-h="${m.aHome}" data-a="${m.aAway}" class="st-form-btn px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] border border-sky-500/30 cursor-pointer">Form</button>
             </td>
           </tr>`;
@@ -2948,8 +2933,8 @@
             const isActive = cur.includes(opt);
             stPicks[no] = isActive ? cur.filter(x => x !== opt) : [...cur, opt];
             btn.className = !isActive
-              ? "st-opt px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 cursor-pointer"
-              : "st-opt px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer";
+              ? "st-opt px-2 py-1 rounded text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 cursor-pointer"
+              : "st-opt px-2 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 cursor-pointer";
             try { localStorage.setItem(ST_KEY, JSON.stringify(stPicks)); } catch (e) {}
             updateStSummary();
           });
