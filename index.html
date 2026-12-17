@@ -206,7 +206,7 @@
               <th class="px-1 py-2 w-11">Saat</th>
               <th class="px-1.5 py-2">Maç</th>
               <th class="px-1 py-2 text-center">1 / X / 2</th>
-              <th class="px-1 py-2 text-center w-12">Form</th>
+              <th class="px-1 py-2 text-center w-14">Detay</th>
             </tr>
           </thead>
           <tbody id="stTablo" class="divide-y divide-slate-800/70"></tbody>
@@ -1105,7 +1105,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-17-v18";
+    const BULTEN_VER = "2026-12-17-v19";
 
     function loadCustomState() {
       try {
@@ -2919,8 +2919,11 @@
               <button type="button" data-no="${m.no}" data-opt="X" class="${btnCls("X")}">X</button>
               <button type="button" data-no="${m.no}" data-opt="2" class="${btnCls("2")}">2</button>
             </td>
-            <td class="px-1 py-2 text-center">
-              <button type="button" data-h="${m.aHome}" data-a="${m.aAway}" class="st-form-btn px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[11px] border border-sky-500/30 cursor-pointer">Form</button>
+            <td class="px-1 py-1.5 text-center">
+              <div class="flex flex-col gap-1 items-center">
+                <button type="button" data-h="${m.aHome}" data-a="${m.aAway}" class="st-form-btn w-12 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[10px] font-semibold border border-sky-500/30 cursor-pointer">Form</button>
+                <button type="button" data-no="${m.no}" class="st-analiz-btn w-12 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 text-[10px] font-semibold border border-emerald-500/30 cursor-pointer">Analiz</button>
+              </div>
             </td>
           </tr>`;
         }).join("");
@@ -2948,6 +2951,41 @@
             if ($("formAwayIn")) $("formAwayIn").value = a;
             if ($("formAnalizBtn")) $("formAnalizBtn").click();
             if (window.switchDashTab) window.switchDashTab("form", true);
+          });
+        });
+
+        tbody.querySelectorAll(".st-analiz-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const no = Number(btn.getAttribute("data-no"));
+            const m = SPOR_TOTO_DATA.find(x => x.no === no);
+            if (!m) return;
+            const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+            const hKey = norm(m.home), ahKey = norm(m.aHome);
+            const aKey = norm(m.away), aaKey = norm(m.aAway);
+            let matchedTitle = `${m.home} - ${m.away}`;
+            let av = null;
+            for (const [k, v] of Object.entries(AVRUPA_ODDS || {})) {
+              const parts = k.split(" - ");
+              if (parts.length !== 2) continue;
+              const kh = norm(parts[0]), ka = norm(parts[1]);
+              const hOk = kh.includes(hKey) || hKey.includes(kh) || kh.includes(ahKey) || ahKey.includes(kh);
+              const aOk = ka.includes(aKey) || aKey.includes(ka) || ka.includes(aaKey) || aaKey.includes(ka);
+              if (hOk && aOk) { matchedTitle = k; av = v; break; }
+            }
+            if ($("buroSec") && $("buroSec").value === "iddaa") $("buroSec").value = "b365";
+            if ($("inMs1")) $("inMs1").value = (av && av[0] !== null && av[0] !== undefined) ? Number(av[0]).toFixed(2) : "";
+            if ($("inMsX")) $("inMsX").value = (av && av[1] !== null && av[1] !== undefined) ? Number(av[1]).toFixed(2) : "";
+            if ($("inMs2")) $("inMs2").value = (av && av[2] !== null && av[2] !== undefined) ? Number(av[2]).toFixed(2) : "";
+            if ($("inAlt")) $("inAlt").value = (av && av.length > 3 && av[3] !== null && av[3] !== undefined) ? Number(av[3]).toFixed(2) : "";
+            if ($("inUst")) $("inUst").value = (av && av.length > 4 && av[4] !== null && av[4] !== undefined) ? Number(av[4]).toFixed(2) : "";
+            if ($("comboActiveMatch")) {
+              $("comboActiveMatch").textContent = `Seçili maç: ${matchedTitle}${av ? "" : " (oran yok, manuel girin)"}`;
+              $("comboActiveMatch").classList.remove("hidden");
+            }
+            if (typeof renderCombo === "function" && typeof getFiltered === "function") {
+              renderCombo(getFiltered());
+            }
+            if (window.switchDashTab) window.switchDashTab("kombo", true);
           });
         });
 
