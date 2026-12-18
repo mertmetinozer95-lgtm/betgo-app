@@ -134,6 +134,7 @@
         </div>
       </div>
 
+      <div id="liveSyncBanner" class="hidden px-3 py-1.5 rounded-lg bg-slate-800/90 border border-emerald-500/40 text-xs text-emerald-300 font-medium"></div>
       <div id="bultenPeriodBar" class="flex flex-wrap items-center gap-1.5">
         <button type="button" data-bperiod="ALL" class="bperiod-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-600 text-white cursor-pointer">Tümü</button>
         <button type="button" data-bperiod="TODAY" class="bperiod-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Bugün</button>
@@ -218,7 +219,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 18.12.2026 • v22</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 18.12.2026 • v23</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -847,7 +848,7 @@
       document.querySelectorAll(".mkt-tab").forEach(b => b.className = b.getAttribute("data-market")===activeMarket ? "mkt-tab px-2.5 py-1 text-xs rounded-md bg-sky-500 text-slate-950 font-semibold" : "mkt-tab px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300");
       renderRanges(getFiltered());
     }));
-    const BULTEN = [["18.12 20:00", "Trendyol Süper Lig", "Kasımpaşa - Fenerbahçe", null, null, null, null, null], ["18.12 20:00", "Trendyol Süper Lig", "Amedspor - Göztepe", null, null, null, null, null], ["18.12 20:30", "Serie A", "Frosinone - Lazio", null, null, null, null, null], ["18.12 22:00", "Eredivisie", "Telstar - Willem II", null, null, null, null, null], ["18.12 22:30", "Bundesliga", "Bayern München - Werder Bremen", null, null, null, null, null], ["18.12 22:45", "Serie A", "Lecce - Inter", null, null, null, null, null], ["18.12 22:45", "Belçika Pro League", "Royal Antwerp - OH Leuven", null, null, null, null, null], ["18.12 23:00", "İngiltere Championship", "West Brom - Sheffield Utd", null, null, null, null, null], ["19.12 13:30", "Süper Lig", "Konyaspor - Eyüpspor", null, null, null, null, null], ["19.12 15:30", "Premier League", "Brentford - Newcastle", null, null, null, null, null], ["19.12 16:00", "Süper Lig", "Başakşehir - Erzurumspor FK", null, null, null, null, null], ["19.12 16:00", "La Liga", "Sevilla - Racing Santander", null, null, null, null, null], ["19.12 17:00", "Serie A", "Sassuolo - Parma", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Augsburg - Paderborn", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Bayer Leverkusen - E. Frankfurt", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Elversberg - Hamburger SV", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Mainz - Köln", null, null, null, null, null], ["19.12 18:00", "Premier League", "Manchester City - Hull City", null, null, null, null, null], ["19.12 18:00", "Premier League", "Leeds United - Fulham", null, null, null, null, null], ["19.12 18:00", "Premier League", "Bournemouth - Coventry", null, null, null, null, null], ["19.12 18:15", "La Liga", "Valencia - Espanyol", null, null, null, null, null], ["19.12 19:00", "Süper Lig", "Galatasaray - Alanyaspor", null, null, null, null, null], ["19.12 20:00", "Serie A", "AC Milan - Como", null, null, null, null, null], ["19.12 20:30", "Premier League", "Liverpool - Tottenham", null, null, null, null, null], ["19.12 20:30", "Bundesliga", "RB Leipzig - Borussia Dortmund", null, null, null, null, null], ["19.12 20:30", "La Liga", "Osasuna - Villarreal", null, null, null, null, null], ["19.12 22:45", "Serie A", "AS Roma - Juventus", null, null, null, null, null], ["19.12 23:00", "La Liga", "Barcelona - Real Sociedad", null, null, null, null, null], ["20.12 13:30", "Süper Lig", "Gençlerbirliği - Çorum FK", null, null, null, null, null], ["20.12 14:30", "Serie A", "Fiorentina - Bologna", null, null, null, null, null], ["20.12 16:00", "Süper Lig", "Samsunspor - Gaziantep FK", null, null, null, null, null], ["20.12 16:00", "La Liga", "Rayo Vallecano - Málaga", null, null, null, null, null], ["20.12 17:00", "Premier League", "Sunderland - Crystal Palace", null, null, null, null, null], ["20.12 17:00", "Premier League", "Nottingham Forest - Everton", null, null, null, null, null], ["20.12 17:00", "Premier League", "Brighton - Ipswich Town", null, null, null, null, null], ["20.12 17:00", "Serie A", "Venezia - Monza", null, null, null, null, null], ["20.12 17:00", "Serie A", "Torino - Cagliari", null, null, null, null, null], ["20.12 17:30", "Bundesliga", "SC Freiburg - VfB Stuttgart", null, null, null, null, null], ["20.12 18:15", "La Liga", "Celta Vigo - Atlético Madrid", null, null, null, null, null], ["20.12 19:00", "Süper Lig", "Beşiktaş - Çaykur Rizespor", null, null, null, null, null], ["20.12 19:30", "Premier League", "Arsenal - Manchester United", null, null, null, null, null], ["20.12 19:30", "Bundesliga", "Union Berlin - Hoffenheim", null, null, null, null, null], ["20.12 20:00", "Serie A", "Genoa - Udinese", null, null, null, null, null], ["20.12 20:30", "La Liga", "Deportivo Alavés - Elche", null, null, null, null, null], ["20.12 20:30", "La Liga", "Getafe - Levante", null, null, null, null, null], ["20.12 21:30", "Bundesliga", "Schalke 04 - Mönchengladbach", null, null, null, null, null], ["20.12 22:45", "Serie A", "Atalanta - Napoli", null, null, null, null, null], ["20.12 23:00", "La Liga", "Deportivo La Coruña - Real Madrid", null, null, null, null, null], ["21.12 20:00", "Süper Lig", "Trabzonspor - Kocaelispor", null, null, null, null, null], ["21.12 23:00", "Premier League", "Chelsea - Aston Villa", null, null, null, null, null], ["21.12 23:00", "La Liga", "Athletic Bilbao - Real Betis", null, null, null, null, null]];
+    const BULTEN = [["18.12 20:00", "Trendyol Süper Lig", "Amedspor - Göztepe", null, null, null, null, null], ["18.12 20:00", "Trendyol Süper Lig", "Kasımpaşa - Fenerbahçe", null, null, null, null, null], ["18.12 20:30", "2. Bundesliga", "1. FC Nürnberg - VfL Osnabrück", null, null, null, null, null], ["18.12 20:30", "2. Bundesliga", "FC Energie Cottbus - Holstein Kiel", null, null, null, null, null], ["18.12 20:30", "Serie A", "Frosinone - Lazio", null, null, null, null, null], ["18.12 22:00", "Eredivisie", "Telstar - Willem II", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "BV De Graafschap - Heracles Almelo", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "FC Dordrecht - FC Den Bosch", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "FC Volendam - FC Emmen", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "Helmond Sport - Jong AZ", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "Jong PSV - FC Eindhoven", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "MVV Maastricht - TOP Oss", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "NAC Breda - Roda JC", null, null, null, null, null], ["18.12 22:00", "Hollanda Eerste Divisie", "RKC Waalwijk - Jong Ajax", null, null, null, null, null], ["18.12 22:30", "Bundesliga", "Bayern München - Werder Bremen", null, null, null, null, null], ["18.12 22:30", "İtalya Serie B", "Hellas Verona - US Cremonese", null, null, null, null, null], ["18.12 22:45", "Belçika Pro League", "Royal Antwerp - OH Leuven", null, null, null, null, null], ["18.12 22:45", "Serie A", "Lecce - Inter", null, null, null, null, null], ["18.12 23:00", "İngiltere Championship", "West Brom - Sheffield Utd", null, null, null, null, null], ["19.12 13:30", "Süper Lig", "Konyaspor - Eyüpspor", null, null, null, null, null], ["19.12 15:30", "Premier League", "Brentford - Newcastle", null, null, null, null, null], ["19.12 16:00", "Süper Lig", "Başakşehir - Erzurumspor FK", null, null, null, null, null], ["19.12 16:00", "La Liga", "Sevilla - Racing Santander", null, null, null, null, null], ["19.12 17:00", "Serie A", "Sassuolo - Parma", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Augsburg - Paderborn", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Bayer Leverkusen - E. Frankfurt", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Elversberg - Hamburger SV", null, null, null, null, null], ["19.12 17:30", "Bundesliga", "Mainz - Köln", null, null, null, null, null], ["19.12 18:00", "Premier League", "Manchester City - Hull City", null, null, null, null, null], ["19.12 18:00", "Premier League", "Leeds United - Fulham", null, null, null, null, null], ["19.12 18:00", "Premier League", "Bournemouth - Coventry", null, null, null, null, null], ["19.12 18:15", "La Liga", "Valencia - Espanyol", null, null, null, null, null], ["19.12 19:00", "Süper Lig", "Galatasaray - Alanyaspor", null, null, null, null, null], ["19.12 20:00", "Serie A", "AC Milan - Como", null, null, null, null, null], ["19.12 20:30", "Premier League", "Liverpool - Tottenham", null, null, null, null, null], ["19.12 20:30", "Bundesliga", "RB Leipzig - Borussia Dortmund", null, null, null, null, null], ["19.12 20:30", "La Liga", "Osasuna - Villarreal", null, null, null, null, null], ["19.12 22:45", "Serie A", "AS Roma - Juventus", null, null, null, null, null], ["19.12 23:00", "La Liga", "Barcelona - Real Sociedad", null, null, null, null, null], ["20.12 13:30", "Süper Lig", "Gençlerbirliği - Çorum FK", null, null, null, null, null], ["20.12 14:30", "Serie A", "Fiorentina - Bologna", null, null, null, null, null], ["20.12 16:00", "Süper Lig", "Samsunspor - Gaziantep FK", null, null, null, null, null], ["20.12 16:00", "La Liga", "Rayo Vallecano - Málaga", null, null, null, null, null], ["20.12 17:00", "Premier League", "Sunderland - Crystal Palace", null, null, null, null, null], ["20.12 17:00", "Premier League", "Nottingham Forest - Everton", null, null, null, null, null], ["20.12 17:00", "Premier League", "Brighton - Ipswich Town", null, null, null, null, null], ["20.12 17:00", "Serie A", "Venezia - Monza", null, null, null, null, null], ["20.12 17:00", "Serie A", "Torino - Cagliari", null, null, null, null, null], ["20.12 17:30", "Bundesliga", "SC Freiburg - VfB Stuttgart", null, null, null, null, null], ["20.12 18:15", "La Liga", "Celta Vigo - Atlético Madrid", null, null, null, null, null], ["20.12 19:00", "Süper Lig", "Beşiktaş - Çaykur Rizespor", null, null, null, null, null], ["20.12 19:30", "Premier League", "Arsenal - Manchester United", null, null, null, null, null], ["20.12 19:30", "Bundesliga", "Union Berlin - Hoffenheim", null, null, null, null, null], ["20.12 20:00", "Serie A", "Genoa - Udinese", null, null, null, null, null], ["20.12 20:30", "La Liga", "Deportivo Alavés - Elche", null, null, null, null, null], ["20.12 20:30", "La Liga", "Getafe - Levante", null, null, null, null, null], ["20.12 21:30", "Bundesliga", "Schalke 04 - Mönchengladbach", null, null, null, null, null], ["20.12 22:45", "Serie A", "Atalanta - Napoli", null, null, null, null, null], ["20.12 23:00", "La Liga", "Deportivo La Coruña - Real Madrid", null, null, null, null, null], ["21.12 20:00", "Süper Lig", "Trabzonspor - Kocaelispor", null, null, null, null, null], ["21.12 23:00", "Premier League", "Chelsea - Aston Villa", null, null, null, null, null], ["21.12 23:00", "La Liga", "Athletic Bilbao - Real Betis", null, null, null, null, null]];
     const bultenLigler = [...new Set(BULTEN.map(x => x[1]))];
     bultenLigler.forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = l; $("bultenLig").appendChild(o); });
     bultenLigler.forEach(l => { if ($("nesineLig")) { const o = document.createElement("option"); o.value = l; o.textContent = l; $("nesineLig").appendChild(o); } });
@@ -1104,7 +1105,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-18-v22";
+    const BULTEN_VER = "2026-12-18-v23";
 
     function loadCustomState() {
       try {
@@ -1172,7 +1173,10 @@
       137: "Coppa Italia",
       81:  "DFB Pokal",
       66:  "Coupe de France",
-      206: "Türkiye Kupası"
+      206: "Türkiye Kupası",
+      79:  "2. Bundesliga",
+      89:  "Hollanda Eerste Divisie",
+      136: "İtalya Serie B"
     };
 
     function formatYMD(d) {
@@ -1254,18 +1258,26 @@
       if (isApiSyncing) return;
       const keyInput = $("apiFootballKey");
       const statusEl = $("apiSyncStatus");
+      const bannerEl = $("liveSyncBanner");
+      const setSyncStatus = (msg) => {
+        setSyncStatus(msg);
+        if (bannerEl) {
+          bannerEl.textContent = msg;
+          bannerEl.classList.remove("hidden");
+        }
+      };
       const btn = $("apiSyncBtn");
       const gBtn = $("guncelleBtn");
       const apiKey = (keyInput ? keyInput.value.trim() : "") || "377c4bc856d51c681207c415e5f49e63";
       if (!apiKey) {
-        if (statusEl) statusEl.textContent = "⚠️ API anahtarı girin.";
+        setSyncStatus("⚠️ API anahtarı girin.");
         return;
       }
       isApiSyncing = true;
       try { localStorage.setItem(STORAGE_KEY_API_KEY, apiKey); } catch (e) {}
       if (btn) { btn.disabled = true; btn.textContent = "⏳ Çekiliyor..."; }
       if (gBtn) { gBtn.disabled = true; gBtn.textContent = "⏳ Güncelleniyor..."; }
-      if (statusEl) statusEl.textContent = "Bağlanıyor...";
+      setSyncStatus("Bağlanıyor...");
 
       const sleep = (ms) => new Promise(r => setTimeout(r, ms));
       let lastReqAt = 0;
@@ -1279,7 +1291,7 @@
         if (lastReqAt > 0 && elapsed < MIN_GAP_MS) {
           const waitMs = MIN_GAP_MS - elapsed;
           const waitSec = Math.ceil(waitMs / 1000);
-          if (statusEl) statusEl.textContent = `⏳ Limit koruması (${waitSec} sn)...`;
+          setSyncStatus(`⏳ Limit koruması (${waitSec} sn)...`);
           await sleep(waitMs);
         }
         try {
@@ -1288,7 +1300,7 @@
         } catch (err) {
           const msg = String(err && err.message ? err.message : err);
           if (isRateErr(msg) || /failed to fetch|networkerror/i.test(msg)) {
-            if (statusEl) statusEl.textContent = "⏳ Dakika limiti doldu, 65 sn bekleniyor...";
+            setSyncStatus("⏳ Dakika limiti doldu, 65 sn bekleniyor...");
             await sleep(65000);
             lastReqAt = Date.now();
             return await apiFootballFetch(ep, apiKey);
@@ -1312,7 +1324,7 @@
           const dtObj = new Date(now.getTime() + d * 86400000);
           const ymd = formatYMD(dtObj);
           const ddmm = `${String(dtObj.getDate()).padStart(2, "0")}.${String(dtObj.getMonth() + 1).padStart(2, "0")}`;
-          if (statusEl) statusEl.textContent = `⏳ ${d + 1}/${totalDays} gün (${ddmm})...`;
+          setSyncStatus(`⏳ ${d + 1}/${totalDays} gün (${ddmm})...`);
 
           let fixResp;
           try {
@@ -1324,14 +1336,22 @@
           }
           scannedDDMM.add(ddmm);
           const allDay = fixResp.response || [];
-          let picked = allDay.filter(f => API_LEAGUE_MAP[f.league.id] || CUP_LEAGUE_MAP[f.league.id]);
+          const matchExtraLeague = (f) => {
+            const c = String((f.league && f.league.country) || "");
+            const n = String((f.league && f.league.name) || "");
+            if (c === "Germany" && /2\.?\s*bundesliga/i.test(n)) return "2. Bundesliga";
+            if (c === "Netherlands" && /eerste divisie/i.test(n)) return "Hollanda Eerste Divisie";
+            if (c === "Italy" && /serie b/i.test(n)) return "İtalya Serie B";
+            return null;
+          };
+          let picked = allDay.filter(f => API_LEAGUE_MAP[f.league.id] || CUP_LEAGUE_MAP[f.league.id] || matchExtraLeague(f));
           if (picked.length === 0) picked = allDay.slice(0, 30);
           if (picked.length === 0) continue;
 
           const oddsMap = {};
           const pickedIds = new Set(picked.map(f => f.fixture.id));
           try {
-            if (statusEl) statusEl.textContent = `⏳ ${ddmm} oranları (sayfa 1)...`;
+            setSyncStatus(`⏳ ${ddmm} oranları (sayfa 1)...`);
             const firstResp = await safeFetch(`odds?date=${ymd}&bookmaker=8&page=1`);
             if (firstResp) {
               Object.assign(oddsMap, extractBet365OddsFromResponse(firstResp));
@@ -1339,7 +1359,7 @@
               for (let p = 2; p <= totalPages; p++) {
                 const matchedSoFar = [...pickedIds].filter(id => oddsMap[id] && oddsMap[id][0] !== null).length;
                 if (matchedSoFar >= pickedIds.size) break;
-                if (statusEl) statusEl.textContent = `⏳ ${ddmm} oranları (sayfa ${p}/${totalPages})...`;
+                setSyncStatus(`⏳ ${ddmm} oranları (sayfa ${p}/${totalPages})...`);
                 try {
                   const pageResp = await safeFetch(`odds?date=${ymd}&bookmaker=8&page=${p}`);
                   if (pageResp) Object.assign(oddsMap, extractBet365OddsFromResponse(pageResp));
@@ -1361,9 +1381,7 @@
           for (let i = 0; i < missingPicked.length && fallbackUsed < MAX_FIXTURE_FALLBACK; i++) {
             const mf = missingPicked[i];
             fallbackUsed++;
-            if (statusEl) {
-              statusEl.textContent = `⏳ Eksik maç oranı (${fallbackUsed}/${MAX_FIXTURE_FALLBACK}): ${mf.teams.home.name} - ${mf.teams.away.name}...`;
-            }
+            setSyncStatus(`⏳ Eksik maç oranı (${fallbackUsed}/${MAX_FIXTURE_FALLBACK}): ${mf.teams.home.name} - ${mf.teams.away.name}...`);
             try {
               const singleResp = await safeFetch(`odds?fixture=${mf.fixture.id}&bookmaker=8`);
               if (singleResp) {
@@ -1380,17 +1398,17 @@
 
           picked.forEach(f => {
             const oddArr = oddsMap[f.fixture.id];
-            if (!oddArr || oddArr[0] === null || oddArr[1] === null || oddArr[2] === null) return;
+            const hasOdds = oddArr && oddArr[0] !== null && oddArr[1] !== null && oddArr[2] !== null;
             const dt = new Date(f.fixture.date);
             const hhmm = dt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
-            const ligName = (API_LEAGUE_MAP[f.league.id] && API_LEAGUE_MAP[f.league.id].name) || CUP_LEAGUE_MAP[f.league.id] || f.league.name;
+            const ligName = (API_LEAGUE_MAP[f.league.id] && API_LEAGUE_MAP[f.league.id].name) || CUP_LEAGUE_MAP[f.league.id] || matchExtraLeague(f) || f.league.name;
             const matchTitle = `${f.teams.home.name} - ${f.teams.away.name}`;
             const nKey = normMatchKey(matchTitle);
             if (seenMatches.has(matchTitle) || seenNorm.has(nKey)) return;
             seenMatches.add(matchTitle);
             seenNorm.add(nKey);
             liveRows.push([`${ddmm} ${hhmm}`, ligName, matchTitle, null, null, null, null, null]);
-            newOdds[matchTitle] = oddArr;
+            if (hasOdds) newOdds[matchTitle] = oddArr;
           });
         }
 
@@ -1432,21 +1450,17 @@
         populateUpdSelect();
         if (typeof renderEvScanner === "function") renderEvScanner();
         if (typeof renderNesine === "function") renderNesine();
-        if (statusEl) {
-          const keptCount = Math.max(0, BULTEN.length - liveRows.length);
-          const fbNote = fallbackHits > 0 ? ` (${fallbackHits} eksik maç tekil sorguyla tamamlandı)` : "";
-          statusEl.textContent = liveRows.length > 0
-            ? `✅ ${liveRows.length} canlı oranlı maç çekildi${fbNote} • +${keptCount} mevcut/sonraki maç korundu`
-            : `⚠️ Yeni canlı oranlı maç bulunamadı (taranan: ${[...scannedDDMM].join(", ") || "yok"}, ${BULTEN.length} mevcut maç korundu)`;
-        }
+        const keptCount = Math.max(0, BULTEN.length - liveRows.length);
+        const fbNote = fallbackHits > 0 ? ` (${fallbackHits} eksik maç tekil sorguyla tamamlandı)` : "";
+        setSyncStatus(liveRows.length > 0
+          ? `✅ ${liveRows.length} canlı maç çekildi${fbNote} • +${keptCount} mevcut/sonraki maç korundu`
+          : `⚠️ Yeni canlı maç bulunamadı (taranan: ${[...scannedDDMM].join(", ") || "yok"}, ${BULTEN.length} mevcut maç korundu)`);
       } catch (err) {
-        if (statusEl) {
-          const msg = String(err && err.message ? err.message : err);
-          if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
-            statusEl.textContent = "❌ API dakika limiti veya geçici engel: 1 dakika bekleyip tekrar dene.";
-          } else {
-            statusEl.textContent = `❌ Hata: ${msg}`;
-          }
+        const msg = String(err && err.message ? err.message : err);
+        if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
+          setSyncStatus("❌ API dakika limiti veya geçici engel: 1 dakika bekleyip tekrar dene.");
+        } else {
+          setSyncStatus(`❌ Hata: ${msg}`);
         }
       } finally {
         isApiSyncing = false;
@@ -1624,11 +1638,11 @@
         if (typeof populateFormAndKuponDropdowns === "function") populateFormAndKuponDropdowns();
         refreshTimestamp();
         if ($("guncellePanel")) {
-          $("guncellePanel").classList.remove("hidden");
-          populateUpdSelect();
-          if (typeof $("guncellePanel").scrollIntoView === "function") {
-            $("guncellePanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
+          $("guncellePanel").classList.add("hidden");
+        }
+        if ($("liveSyncBanner")) {
+          $("liveSyncBanner").classList.remove("hidden");
+          $("liveSyncBanner").textContent = "⏳ Canlı bülten arka planda güncelleniyor...";
         }
         if (typeof syncFromApiFootball === "function" && !isApiSyncing) {
           syncFromApiFootball();
