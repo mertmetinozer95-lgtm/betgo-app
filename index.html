@@ -14,38 +14,40 @@
   </style>
 </head>
 <body class="pb-20 min-h-screen pb-12">
-  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div>
-        <h1 class="text-base sm:text-lg font-bold text-white">Futbol 2020–2027 • Bet365 & Pinnacle Analiz Dashboard</h1>
-        <p class="text-xs text-slate-400">13 Lig • <span id="headerCount">0</span> Maç <span id="lastRefreshBadge" class="text-xs text-emerald-400 ml-2"></span></p>
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+      <div class="min-w-0 flex items-baseline gap-2">
+        <span class="text-sm font-extrabold tracking-wide text-white">BETGO</span>
+        <span class="text-[11px] text-slate-400 truncate"><span id="headerCount">0</span> maç</span>
+        <span id="lastRefreshBadge" class="hidden sm:inline text-[10px] text-emerald-400"></span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="buroSec" class="input-dark px-3 py-1.5 text-sm font-medium text-sky-300">
-          <option value="b365">Büro: Bet365 (1/X/2 + 2.5 Üst/Alt)</option>
-          <option value="pin">Büro: Pinnacle (1/X/2 Keskin Oran)</option>
-        </select>
-        <select id="sezonSec" class="input-dark px-3 py-1.5 text-sm">
-          <option value="ALL">Tüm Sezonlar (2020–2027)</option>
-        </select>
-        <select id="ligSec" class="input-dark px-3 py-1.5 text-sm">
-          <option value="ALL">Tüm Ligler (13 Lig)</option>
-        </select>
-        <button id="guncelleBtn" type="button" class="px-3 py-1.5 text-sm font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 cursor-pointer">🔄 Güncelle</button>
-      </div>
+      <button id="guncelleBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 cursor-pointer shrink-0">🔄 Güncelle</button>
     </div>
-    <nav id="dashTabBar" class="max-w-7xl mx-auto px-4 pb-2.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
-      <button type="button" data-tab="bulten" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">📅 Bülten</button>
-      <button type="button" data-tab="sportoto" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">🏆 Spor Toto &amp; İddaa</button>
-      <button type="button" data-tab="ev" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">🔥 +EV Fırsatları</button>
-      <button type="button" data-tab="kombo" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">🎯 Oran Analizi</button>
-      <button type="button" data-tab="form" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">📊 Takım Form &amp; KG</button>
-      <button type="button" data-tab="kupon" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">🎟️ Kupon &amp; Kasa</button>
-      <button type="button" data-tab="sapma" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">⚖️ Bet365 vs Pinnacle</button>
-      <button type="button" data-tab="roi" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">🏆 En Çok Kazandıran</button>
-      <button type="button" data-tab="aralik" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">📈 Oran Aralığı</button>
-      <button type="button" data-tab="all" class="dash-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700/80 transition">📋 Tümü</button>
-    </nav>
+    <!-- Eski üst filtreler ve kayan menü DOM'da gizli tutuluyor (tüm JS ve alt menü bağlantıları çalışmaya devam eder) -->
+    <div class="hidden">
+      <select id="buroSec" class="input-dark px-3 py-1.5 text-sm font-medium text-sky-300">
+        <option value="b365">Büro: Bet365 (1/X/2 + 2.5 Üst/Alt)</option>
+        <option value="pin">Büro: Pinnacle (1/X/2 Keskin Oran)</option>
+      </select>
+      <select id="sezonSec" class="input-dark px-3 py-1.5 text-sm">
+        <option value="ALL">Tüm Sezonlar (2020–2027)</option>
+      </select>
+      <select id="ligSec" class="input-dark px-3 py-1.5 text-sm">
+        <option value="ALL">Tüm Ligler (13 Lig)</option>
+      </select>
+      <nav id="dashTabBar">
+        <button type="button" data-tab="bulten" class="dash-tab">📅 Bülten</button>
+        <button type="button" data-tab="sportoto" class="dash-tab">🏆 Spor Toto &amp; İddaa</button>
+        <button type="button" data-tab="ev" class="dash-tab">🔥 +EV Fırsatları</button>
+        <button type="button" data-tab="kombo" class="dash-tab">🎯 Oran Analizi</button>
+        <button type="button" data-tab="form" class="dash-tab">📊 Takım Form &amp; KG</button>
+        <button type="button" data-tab="kupon" class="dash-tab">🎟️ Kupon &amp; Kasa</button>
+        <button type="button" data-tab="sapma" class="dash-tab">⚖️ Bet365 vs Pinnacle</button>
+        <button type="button" data-tab="roi" class="dash-tab">🏆 En Çok Kazandıran</button>
+        <button type="button" data-tab="aralik" class="dash-tab">📈 Oran Aralığı</button>
+        <button type="button" data-tab="all" class="dash-tab">📋 Tümü</button>
+      </nav>
+    </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 pt-5 space-y-6">
@@ -235,7 +237,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v28</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v29</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -1128,7 +1130,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-19-v28";
+    const BULTEN_VER = "2026-12-19-v29";
 
     function loadCustomState() {
       try {
