@@ -237,7 +237,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v30</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v31</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -1130,7 +1130,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-19-v30";
+    const BULTEN_VER = "2026-12-19-v31";
 
     function loadCustomState() {
       try {
@@ -1285,7 +1285,7 @@
       const statusEl = $("apiSyncStatus");
       const bannerEl = $("liveSyncBanner");
       const setSyncStatus = (msg) => {
-        setSyncStatus(msg);
+        if (statusEl) statusEl.textContent = msg;
         if (bannerEl) {
           bannerEl.textContent = msg;
           bannerEl.classList.remove("hidden");
