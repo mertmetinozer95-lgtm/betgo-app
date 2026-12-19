@@ -142,7 +142,23 @@
         <button type="button" data-bperiod="WEEKEND" class="bperiod-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Cum–Pzt (Hafta Sonu)</button>
       </div>
 
-      <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-lg border border-slate-800">
+      <!-- ScoreLab Tarzı Gruplu Bülten Üst Kontrol & Kart Görünümü (v28) -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <input id="bultenCardSearch" type="text" placeholder="Takım veya lig ara..." class="w-full rounded-xl bg-slate-900 border border-slate-700/80 pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500">
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">🔍</span>
+        </div>
+        <div class="flex items-center rounded-xl bg-slate-900 border border-slate-700/80 p-0.5 shrink-0">
+          <button type="button" id="bvBtnCard" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 cursor-pointer">Kart</button>
+          <button type="button" id="bvBtnTable" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 cursor-pointer">Tablo</button>
+        </div>
+      </div>
+
+      <div id="bultenDayStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <div id="bultenCardView" class="space-y-2.5"></div>
+
+      <div id="bultenTableWrap" class="hidden overflow-x-auto max-h-72 overflow-y-auto rounded-lg border border-slate-800">
         <table class="w-full text-left text-xs whitespace-nowrap">
           <thead class="bg-slate-900 text-slate-400 sticky top-0">
             <tr>
@@ -219,7 +235,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v27</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 19.12.2026 • v28</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -925,6 +941,7 @@
         });
       });
 
+      if (typeof window.renderBultenCards === "function") window.renderBultenCards();
       document.querySelectorAll(".nesine-analiz").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = BULTEN[Number(btn.getAttribute("data-nidx"))];
@@ -1111,7 +1128,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-19-v27";
+    const BULTEN_VER = "2026-12-19-v28";
 
     function loadCustomState() {
       try {
@@ -3603,6 +3620,260 @@
     document.querySelectorAll("#dashTabBar .dash-tab").forEach(t => {
       t.addEventListener("click", () => syncBnav(t.getAttribute("data-tab")));
     });
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    const FAV_KEY = "betgo_fav_matches_v1";
+    const COLLAPSE_KEY = "betgo_collapsed_leagues_v1";
+    let favSet = new Set();
+    let collapsedSet = new Set();
+    let activeDay = "ALL";
+    let viewMode = "card";
+    let searchTerm = "";
+
+    try { favSet = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) {}
+    try { collapsedSet = new Set(JSON.parse(localStorage.getItem(COLLAPSE_KEY) || "[]")); } catch (e) {}
+
+    const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); } catch (e) {} };
+    const saveCollapsed = () => { try { localStorage.setItem(COLLAPSE_KEY, JSON.stringify([...collapsedSet])); } catch (e) {} };
+
+    const LEAGUE_FLAG = (name) => {
+      const n = String(name || "").toLowerCase();
+      if (n.includes("süper lig") || n.includes("türkiye")) return "🇹🇷";
+      if (n.includes("premier lig") || n.includes("premier league") || n.includes("championship") || n.includes("fa cup") || n.includes("efl")) return "🏴";
+      if (n.includes("laliga") || n.includes("la liga") || n.includes("copa del rey")) return "🇪🇸";
+      if (n.includes("serie a") || n.includes("serie b") || n.includes("coppa italia")) return "🇮🇹";
+      if (n.includes("bundesliga") || n.includes("dfb")) return "🇩🇪";
+      if (n.includes("ligue 1") || n.includes("coupe de france")) return "🇫🇷";
+      if (n.includes("eredivisie") || n.includes("eerste divisie") || n.includes("hollanda")) return "🇳🇱";
+      if (n.includes("portekiz")) return "🇵🇹";
+      if (n.includes("belçika")) return "🇧🇪";
+      if (n.includes("uefa") || n.includes("şampiyonlar") || n.includes("avrupa") || n.includes("konferans")) return "🏆";
+      return "⚽";
+    };
+
+    const teamColor = (name) => {
+      const pal = ["#10b981", "#0ea5e9", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
+      let h = 0;
+      for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+      return pal[h % pal.length];
+    };
+
+    const initials = (name) => {
+      const p = String(name || "?").replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ ]/g, "").trim().split(/\s+/);
+      if (p.length >= 2) return (p[0][0] + p[1][0]).toUpperCase();
+      return p[0].slice(0, 2).toUpperCase();
+    };
+
+    const dayLabel = (ddmm) => {
+      const parts = String(ddmm || "").split(".");
+      if (parts.length !== 2) return { top: ddmm, sub: "" };
+      const now = new Date();
+      let yr = now.getFullYear();
+      const mo = Number(parts[1]) - 1, dy = Number(parts[0]);
+      if (now.getMonth() === 11 && mo === 0) yr += 1;
+      const dt = new Date(yr, mo, dy);
+      const isToday = dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate();
+      const names = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+      return { top: isToday ? "Bugün" : names[dt.getDay()], sub: ddmm, isToday };
+    };
+
+    function renderDayStrip() {
+      const strip = document.getElementById("bultenDayStrip");
+      if (!strip || typeof BULTEN === "undefined") return;
+      const days = [];
+      const seen = new Set();
+      BULTEN.forEach(r => {
+        const m = String(r[0] || "").match(/^(\d{2}\.\d{2})/);
+        if (m && !seen.has(m[1])) { seen.add(m[1]); days.push(m[1]); }
+      });
+      days.sort((a, b) => {
+        const [da, ma] = a.split(".").map(Number);
+        const [db, mb] = b.split(".").map(Number);
+        return (ma * 100 + da) - (mb * 100 + db);
+      });
+
+      const pill = (key, top, sub, extra = "") => {
+        const on = activeDay === key;
+        const cls = on
+          ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
+          : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600";
+        return `<button type="button" data-bday="${key}" class="bday-pill shrink-0 min-w-[54px] px-2.5 py-1.5 rounded-xl border text-center transition cursor-pointer ${cls} ${extra}">
+          <div class="text-[10px] font-bold leading-tight">${top}</div>
+          ${sub ? `<div class="text-[10px] opacity-80 leading-tight">${sub}</div>` : ""}
+        </button>`;
+      };
+
+      strip.innerHTML = [
+        pill("ALL", "Tümü", `${BULTEN.length}`),
+        ...days.map(d => {
+          const info = dayLabel(d);
+          return pill(d, info.top, info.sub);
+        }),
+        pill("FAV", "★ Favori", favSet.size ? `${favSet.size}` : "")
+      ].join("");
+
+      strip.querySelectorAll(".bday-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDay = btn.getAttribute("data-bday");
+          renderBultenCards();
+        });
+      });
+    }
+
+    function applyViewMode() {
+      const cv = document.getElementById("bultenCardView");
+      const tw = document.getElementById("bultenTableWrap");
+      const ds = document.getElementById("bultenDayStrip");
+      const bc = document.getElementById("bvBtnCard");
+      const bt = document.getElementById("bvBtnTable");
+      if (!cv || !tw) return;
+      const isCard = viewMode === "card";
+      cv.classList.toggle("hidden", !isCard);
+      if (ds) ds.classList.toggle("hidden", !isCard);
+      tw.classList.toggle("hidden", isCard);
+      if (bc && bt) {
+        bc.className = isCard ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 cursor-pointer" : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 cursor-pointer";
+        bt.className = !isCard ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-slate-950 cursor-pointer" : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 cursor-pointer";
+      }
+    }
+
+    window.renderBultenCards = function () {
+      const box = document.getElementById("bultenCardView");
+      if (!box || typeof BULTEN === "undefined") return;
+      renderDayStrip();
+      applyViewMode();
+
+      const lEl = document.getElementById("bultenLig");
+      const lFilt = lEl ? lEl.value : "ALL";
+      const q = searchTerm.trim().toLowerCase();
+
+      const rows = BULTEN.map((r, idx) => ({ r, idx })).filter(({ r }) => {
+        if (lFilt !== "ALL" && r[1] !== lFilt) return false;
+        const dm = String(r[0] || "").match(/^(\d{2}\.\d{2})/);
+        const ddmm = dm ? dm[1] : "";
+        if (activeDay === "FAV" && !favSet.has(r[2])) return false;
+        if (activeDay !== "ALL" && activeDay !== "FAV" && ddmm !== activeDay) return false;
+        if (q && !(String(r[2]).toLowerCase().includes(q) || String(r[1]).toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (!rows.length) {
+        box.innerHTML = `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 text-center text-xs text-slate-400">Bu filtreye uygun maç bulunamadı.</div>`;
+        return;
+      }
+
+      // Liglere göre grupla
+      const groups = new Map();
+      rows.forEach(item => {
+        const lig = item.r[1] || "Diğer";
+        if (!groups.has(lig)) groups.set(lig, []);
+        groups.get(lig).push(item);
+      });
+
+      let html = "";
+      groups.forEach((items, lig) => {
+        const isClosed = collapsedSet.has(lig);
+        const flag = LEAGUE_FLAG(lig);
+        html += `<div class="rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden">
+          <button type="button" data-lg="${lig.replace(/"/g, "&quot;")}" class="lg-toggle w-full flex items-center justify-between gap-2 px-3 py-2.5 bg-slate-800/70 hover:bg-slate-800 transition cursor-pointer">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs text-slate-400">${isClosed ? "›" : "⌄"}</span>
+              <span class="text-sm leading-none">${flag}</span>
+              <span class="text-xs sm:text-sm font-bold text-white truncate">${lig}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300 border border-slate-700">${items.length}</span>
+            </div>
+          </button>
+          <div class="${isClosed ? "hidden" : "divide-y divide-slate-800/70"}">
+            ${items.map(({ r, idx }) => {
+              const parts = String(r[2] || "").split(" - ");
+              const home = parts[0] || "";
+              const away = parts[1] || "";
+              const timePart = (String(r[0] || "").split(" ")[1]) || r[0];
+              const datePart = activeDay === "ALL" ? `<div class="text-[9px] text-slate-500 leading-tight">${String(r[0] || "").split(" ")[0]}</div>` : "";
+              const av = (typeof AVRUPA_ODDS !== "undefined" && AVRUPA_ODDS[r[2]]) || null;
+              const oddsHtml = (av && av[0] !== null && av[1] !== null && av[2] !== null)
+                ? `<div class="flex items-center gap-1 text-[10px] font-mono bg-slate-950/70 border border-slate-800 rounded-lg px-1.5 py-1">
+                    <span class="text-emerald-300 font-bold">${av[0].toFixed(2)}</span>
+                    <span class="text-slate-600">·</span>
+                    <span class="text-amber-300">${av[1].toFixed(2)}</span>
+                    <span class="text-slate-600">·</span>
+                    <span class="text-sky-300 font-bold">${av[2].toFixed(2)}</span>
+                  </div>`
+                : `<span class="text-[10px] text-slate-500 px-1.5 py-0.5 rounded bg-slate-950/50 border border-slate-800">Detay</span>`;
+              const isFav = favSet.has(r[2]);
+              return `<div class="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-800/40 transition">
+                <div class="w-10 shrink-0 text-center border-r border-slate-800 pr-2">
+                  ${datePart}
+                  <div class="text-xs font-mono font-semibold text-slate-200 leading-tight">${timePart}</div>
+                </div>
+                <button type="button" data-cidx="${idx}" class="bcard-open flex-1 min-w-0 text-left space-y-1 cursor-pointer">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-4 h-4 rounded-full text-[8px] font-bold text-white flex items-center justify-center shrink-0" style="background:${teamColor(home)}">${initials(home)}</span>
+                    <span class="text-xs sm:text-sm font-medium text-white truncate">${home}</span>
+                  </div>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-4 h-4 rounded-full text-[8px] font-bold text-white flex items-center justify-center shrink-0" style="background:${teamColor(away)}">${initials(away)}</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-200 truncate">${away}</span>
+                  </div>
+                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-cidx="${idx}" class="bcard-open cursor-pointer">${oddsHtml}</button>
+                  <button type="button" data-fav="${r[2].replace(/"/g, "&quot;")}" class="bfav-btn text-base leading-none px-1 cursor-pointer ${isFav ? "text-amber-400" : "text-slate-600 hover:text-amber-300"}" title="Favori">${isFav ? "★" : "☆"}</button>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+      });
+
+      box.innerHTML = html;
+
+      box.querySelectorAll(".lg-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lg = btn.getAttribute("data-lg");
+          if (collapsedSet.has(lg)) collapsedSet.delete(lg);
+          else collapsedSet.add(lg);
+          saveCollapsed();
+          renderBultenCards();
+        });
+      });
+
+      box.querySelectorAll(".bcard-open").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (typeof window.openMatchDetail === "function") {
+            window.openMatchDetail(Number(btn.getAttribute("data-cidx")));
+          }
+        });
+      });
+
+      box.querySelectorAll(".bfav-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const key = btn.getAttribute("data-fav");
+          if (favSet.has(key)) favSet.delete(key);
+          else favSet.add(key);
+          saveFavs();
+          renderBultenCards();
+        });
+      });
+    };
+
+    const sIn = document.getElementById("bultenCardSearch");
+    if (sIn) sIn.addEventListener("input", () => { searchTerm = sIn.value; renderBultenCards(); });
+
+    const bc = document.getElementById("bvBtnCard");
+    const bt = document.getElementById("bvBtnTable");
+    if (bc) bc.addEventListener("click", () => { viewMode = "card"; applyViewMode(); });
+    if (bt) bt.addEventListener("click", () => { viewMode = "table"; applyViewMode(); });
+
+    // Initial render
+    setTimeout(() => { if (typeof window.renderBultenCards === "function") window.renderBultenCards(); }, 60);
   })();
   </script>
 
