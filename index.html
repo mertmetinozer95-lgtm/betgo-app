@@ -172,6 +172,9 @@
               <th class="px-3 py-2 text-right">MS 2</th>
               <th class="px-3 py-2 text-right">2.5 Alt</th>
               <th class="px-3 py-2 text-right">2.5 Üst</th>
+              <th class="px-2 py-2 text-right text-cyan-300" title="Ev sahibi sezon korner ortalaması">K. Ev</th>
+              <th class="px-2 py-2 text-right text-cyan-300" title="Deplasman sezon korner ortalaması">K. Dep</th>
+              <th class="px-2 py-2 text-right text-amber-300" title="Tahmini toplam korner (Ev + Dep)">K. Top</th>
               <th class="px-3 py-2 text-left">Geçmiş 1 / X / 2 Kazanma %</th>
               <th class="px-3 py-2 text-center">Detay</th>
             </tr>
@@ -237,7 +240,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 21.12.2026 • v33</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 21.12.2026 • v34</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -932,6 +935,9 @@
           <td class="px-3 py-1.5 text-right text-sky-300 font-semibold">${o2!==null?o2.toFixed(2):"-"}</td>
           <td class="px-3 py-1.5 text-right text-slate-300">${oa!==null?oa.toFixed(2):"-"}</td>
           <td class="px-3 py-1.5 text-right text-violet-300">${ou!==null?ou.toFixed(2):"-"}</td>
+          <td class="px-2 py-1.5 text-right font-mono text-cyan-300">${(() => { const cs = getMatchCornerSummary(x[2]); return cs.hv !== null ? cs.hv.toFixed(1) : "-"; })()}</td>
+          <td class="px-2 py-1.5 text-right font-mono text-cyan-300">${(() => { const cs = getMatchCornerSummary(x[2]); return cs.av !== null ? cs.av.toFixed(1) : "-"; })()}</td>
+          <td class="px-2 py-1.5 text-right font-mono font-semibold text-amber-300">${(() => { const cs = getMatchCornerSummary(x[2]); return cs.tot !== null ? cs.tot.toFixed(1) : "-"; })()}</td>
           <td class="px-3 py-1.5">${pctHtml}</td>
           <td class="px-3 py-1.5 text-center"><button type="button" data-nidx="${realIdx}" class="nesine-analiz px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/30 font-medium">Analiz Et</button></td>
         </tr>`;
@@ -1003,6 +1009,39 @@
         renderBulten();
       });
     });
+
+    
+    // === 2026/2027 TAKIM KORNER ANALİZ VERİSİ (v34) ===
+    const TEAM_CORNERS = {"galatasaray": [6.5, 7.9, 4.9, 73, 73, 53, 47, 40], "besiktas": [6.3, 6.6, 5.9, 80, 67, 60, 47, 33], "fenerbahce": [5.9, 5.7, 6.0, 80, 67, 47, 33, 27], "amed": [5.5, 5.0, 6.0, 67, 60, 60, 47, 20], "amedspor": [5.5, 5.0, 6.0, 67, 60, 60, 47, 20], "amed sportif": [5.5, 5.0, 6.0, 67, 60, 60, 47, 20], "trabzonspor": [5.3, 4.9, 5.6, 87, 60, 27, 20, 13], "goztepe": [5.2, 5.7, 4.8, 67, 53, 47, 40, 27], "rizespor": [5.1, 6.3, 4.1, 73, 53, 40, 40, 27], "caykur rizespor": [5.1, 6.3, 4.1, 73, 53, 40, 40, 27], "basaksehir": [4.9, 5.3, 4.6, 67, 60, 40, 33, 13], "istanbul basaksehir": [4.9, 5.3, 4.6, 67, 60, 40, 33, 13], "alanyaspor": [4.4, 6.1, 2.9, 53, 47, 33, 33, 7], "gaziantep": [4.3, 5.0, 3.6, 53, 47, 33, 27, 20], "gaziantep fk": [4.3, 5.0, 3.6, 53, 47, 33, 27, 20], "genclerbirligi": [4.3, 5.1, 3.3, 40, 40, 33, 27, 20], "corum fk": [4.1, 5.9, 2.6, 47, 47, 40, 33, 7], "corum": [4.1, 5.9, 2.6, 47, 47, 40, 33, 7], "kocaelispor": [4.1, 4.1, 4.0, 60, 40, 27, 20, 0], "samsunspor": [4.1, 4.4, 3.8, 53, 40, 27, 20, 20], "eyupspor": [3.7, 4.0, 3.3, 53, 27, 20, 7, 7], "kasimpasa": [3.5, 4.3, 2.9, 40, 33, 20, 13, 13], "erzurumspor": [3.5, 4.4, 2.4, 47, 33, 7, 7, 7], "erzurumspor fk": [3.5, 4.4, 2.4, 47, 33, 7, 7, 7], "konyaspor": [2.9, 3.1, 2.7, 13, 7, 7, 7, 7], "tottenham": [7.1, 8.0, 6.1, 88, 69, 44, 38, 38], "tottenham hotspur": [7.1, 8.0, 6.1, 88, 69, 44, 38, 38], "liverpool": [6.6, 7.2, 5.9, 75, 69, 56, 50, 31], "manchester city": [6.2, 6.6, 5.7, 88, 75, 63, 44, 25], "man city": [6.2, 6.6, 5.7, 88, 75, 63, 44, 25], "manchester united": [6.0, 5.7, 6.3, 80, 67, 47, 33, 27], "man united": [6.0, 5.7, 6.3, 80, 67, 47, 33, 27], "bournemouth": [5.6, 6.4, 4.6, 63, 50, 44, 31, 19], "chelsea": [5.6, 6.1, 5.0, 67, 47, 40, 40, 27], "newcastle": [5.4, 5.5, 5.3, 88, 44, 31, 19, 13], "newcastle united": [5.4, 5.5, 5.3, 88, 44, 31, 19, 13], "fulham": [5.2, 5.7, 4.8, 69, 63, 50, 31, 19], "everton": [5.1, 5.0, 5.3, 80, 60, 40, 13, 7], "arsenal": [5.1, 6.4, 3.9, 67, 53, 40, 20, 13], "aston villa": [5.0, 6.1, 3.7, 67, 53, 47, 33, 13], "brighton": [4.7, 5.1, 4.3, 67, 53, 33, 33, 7], "leeds": [4.4, 4.9, 3.9, 69, 50, 19, 6, 6], "leeds united": [4.4, 4.9, 3.9, 69, 50, 19, 6, 6], "hull city": [4.3, 4.8, 3.8, 63, 44, 25, 19, 6], "brentford": [4.1, 4.4, 3.6, 50, 38, 31, 13, 0], "nottingham forest": [3.9, 4.0, 3.9, 53, 40, 20, 13, 13], "coventry": [3.7, 4.1, 3.3, 63, 25, 6, 0, 0], "coventry city": [3.7, 4.1, 3.3, 63, 25, 6, 0, 0], "ipswich": [3.5, 2.9, 4.0, 47, 20, 13, 7, 0], "ipswich town": [3.5, 2.9, 4.0, 47, 20, 13, 7, 0], "sunderland": [3.2, 3.4, 3.0, 40, 20, 7, 7, 0], "crystal palace": [3.0, 4.1, 2.0, 47, 40, 20, 7, 0], "juventus": [7.4, 7.1, 7.6, 75, 69, 56, 56, 50], "frosinone": [7.0, 6.3, 7.9, 94, 88, 56, 50, 38], "roma": [7.0, 6.9, 7.1, 75, 63, 56, 56, 50], "as roma": [7.0, 6.9, 7.1, 75, 63, 56, 56, 50], "como": [6.5, 7.4, 5.8, 88, 81, 63, 44, 31], "napoli": [6.2, 6.1, 6.3, 75, 69, 50, 38, 31], "inter": [5.9, 6.1, 5.6, 75, 63, 63, 31, 25], "lazio": [5.3, 5.3, 5.3, 69, 56, 56, 44, 31], "fiorentina": [5.1, 6.5, 3.6, 69, 44, 31, 31, 25], "bologna": [5.0, 5.3, 4.8, 50, 50, 38, 25, 25], "lecce": [4.9, 6.3, 3.6, 63, 50, 25, 19, 19], "udinese": [4.3, 5.1, 3.5, 50, 38, 31, 19, 6], "genoa": [4.1, 4.4, 3.7, 44, 44, 19, 13, 6], "sassuolo": [4.1, 4.1, 4.0, 63, 31, 13, 13, 6], "torino": [4.0, 3.5, 4.5, 56, 44, 25, 6, 0], "venezia": [4.0, 3.7, 4.4, 38, 38, 31, 25, 13], "milan": [3.9, 3.9, 3.9, 50, 38, 19, 19, 6], "ac milan": [3.9, 3.9, 3.9, 50, 38, 19, 19, 6], "cagliari": [3.9, 4.0, 3.8, 38, 38, 38, 25, 13], "atalanta": [3.8, 4.8, 2.4, 44, 38, 19, 19, 19], "monza": [3.6, 3.6, 3.7, 38, 25, 25, 13, 0], "parma": [3.2, 3.5, 2.9, 38, 25, 13, 0, 0], "bayer leverkusen": [7.4, 9.1, 5.7, 79, 71, 64, 43, 43], "leverkusen": [7.4, 9.1, 5.7, 79, 71, 64, 43, 43], "bayern munich": [7.4, 7.7, 7.1, 93, 86, 71, 64, 57], "bayern munchen": [7.4, 7.7, 7.1, 93, 86, 71, 64, 57], "bayern munih": [7.4, 7.7, 7.1, 93, 86, 71, 64, 57], "eintracht frankfurt": [6.6, 7.8, 5.6, 79, 79, 64, 43, 36], "stuttgart": [6.2, 6.8, 5.6, 85, 77, 62, 38, 23], "vfb stuttgart": [6.2, 6.8, 5.6, 85, 77, 62, 38, 23], "rb leipzig": [6.0, 5.1, 6.9, 79, 64, 64, 50, 14], "leipzig": [6.0, 5.1, 6.9, 79, 64, 64, 50, 14], "hoffenheim": [5.9, 6.4, 5.3, 100, 85, 46, 31, 15], "mainz": [5.8, 6.8, 4.5, 86, 64, 57, 29, 21], "augsburg": [5.6, 5.4, 5.8, 71, 64, 50, 36, 21], "borussia dortmund": [5.4, 7.1, 3.7, 57, 50, 43, 36, 21], "dortmund": [5.4, 7.1, 3.7, 57, 50, 43, 36, 21], "elversberg": [5.2, 4.7, 5.7, 86, 57, 43, 14, 14], "monchengladbach": [4.8, 5.8, 4.0, 62, 46, 38, 15, 8], "koln": [4.6, 5.3, 4.0, 71, 57, 43, 14, 14], "hamburger sv": [4.6, 4.7, 4.6, 71, 50, 29, 21, 7], "hamburg": [4.6, 4.7, 4.6, 71, 50, 29, 21, 7], "freiburg": [4.3, 5.1, 3.3, 62, 46, 23, 8, 0], "sc freiburg": [4.3, 5.1, 3.3, 62, 46, 23, 8, 0], "werder bremen": [3.8, 4.0, 3.6, 50, 43, 21, 14, 7], "paderborn": [3.7, 4.3, 3.1, 43, 36, 29, 14, 0], "union berlin": [3.2, 4.3, 2.0, 46, 23, 8, 8, 0], "schalke": [3.1, 2.8, 3.3, 46, 15, 0, 0, 0], "schalke 04": [3.1, 2.8, 3.3, 46, 15, 0, 0, 0], "benfica": [7.4, 9.9, 5.0, 79, 71, 64, 64, 57], "porto": [6.9, 6.9, 6.9, 79, 79, 71, 57, 43], "fc porto": [6.9, 6.9, 6.9, 79, 79, 71, 57, 43], "vitoria guimaraes": [5.7, 6.5, 4.9, 73, 60, 47, 33, 20], "braga": [5.5, 4.8, 6.0, 79, 57, 43, 36, 21], "sporting braga": [5.5, 4.8, 6.0, 79, 57, 43, 36, 21], "sporting": [5.4, 7.0, 3.9, 79, 43, 36, 21, 21], "sporting cp": [5.4, 7.0, 3.9, 79, 43, 36, 21, 21], "famalicao": [5.1, 6.0, 4.4, 71, 57, 43, 21, 21], "estoril": [4.8, 6.6, 2.8, 77, 69, 54, 31, 8], "santa clara": [4.6, 4.5, 4.7, 60, 47, 33, 27, 20], "alverca": [4.4, 4.9, 3.9, 47, 40, 27, 27, 27], "maritimo": [4.1, 5.0, 3.3, 50, 43, 14, 14, 14], "nacional": [4.1, 4.8, 3.3, 60, 40, 33, 20, 7], "academico viseu": [3.9, 5.4, 2.4, 50, 36, 14, 14, 14], "arouca": [3.9, 5.6, 2.4, 40, 40, 13, 13, 13], "casa pia": [3.8, 3.6, 4.0, 60, 33, 13, 0, 0], "estrela amadora": [3.8, 4.4, 3.1, 53, 53, 20, 7, 0], "gil vicente": [3.8, 3.5, 4.1, 40, 33, 27, 20, 7], "rio ave": [3.3, 3.4, 3.1, 43, 21, 21, 7, 7], "moreirense": [3.0, 3.9, 2.3, 40, 13, 0, 0, 0], "real madrid": [7.18, null, null, null, null, null, null, null], "real sociedad": [6.82, null, null, null, null, null, null, null], "villarreal": [6.75, null, null, null, null, null, null, null], "barcelona": [6.29, null, null, null, null, null, null, null], "athletic bilbao": [6.25, null, null, null, null, null, null, null], "atletico madrid": [5.47, null, null, null, null, null, null, null], "rayo vallecano": [5.38, null, null, null, null, null, null, null], "real betis": [5.38, null, null, null, null, null, null, null], "deportivo la coruna": [5.19, null, null, null, null, null, null, null], "elche": [5.13, null, null, null, null, null, null, null], "racing santander": [4.94, null, null, null, null, null, null, null], "malaga": [4.81, null, null, null, null, null, null, null], "alaves": [4.25, null, null, null, null, null, null, null], "deportivo alaves": [4.25, null, null, null, null, null, null, null], "levante": [3.88, null, null, null, null, null, null, null], "getafe": [3.88, null, null, null, null, null, null, null], "espanyol": [3.81, null, null, null, null, null, null, null], "valencia": [3.75, null, null, null, null, null, null, null], "sevilla": [3.56, null, null, null, null, null, null, null], "osasuna": [3.38, null, null, null, null, null, null, null], "celta vigo": [3.31, null, null, null, null, null, null, null]};
+    function normCornerKey(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u")
+        .replace(/ã/g,"a").replace(/á/g,"a").replace(/à/g,"a").replace(/â/g,"a")
+        .replace(/é/g,"e").replace(/è/g,"e").replace(/ê/g,"e")
+        .replace(/í/g,"i").replace(/ó/g,"o").replace(/ú/g,"u").replace(/ñ/g,"n")
+        .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    }
+    window.getTeamCorner = function(teamName) {
+      const k = normCornerKey(teamName);
+      if (!k) return null;
+      if (TEAM_CORNERS[k]) return TEAM_CORNERS[k];
+      for (const [key, val] of Object.entries(TEAM_CORNERS)) {
+        if (k.includes(key) || key.includes(k)) return val;
+      }
+      return null;
+    };
+    window.getMatchCornerSummary = function(matchTitle) {
+      const parts = String(matchTitle || "").split(" - ");
+      const h = parts[0] || "";
+      const a = parts[1] || "";
+      const hc = window.getTeamCorner(h);
+      const ac = window.getTeamCorner(a);
+      const hv = hc ? hc[0] : null;
+      const av = ac ? ac[0] : null;
+      const tot = (hv !== null && av !== null) ? Number((hv + av).toFixed(1)) : null;
+      return { home: h, away: a, hc, ac, hv, av, tot };
+    };
 
     function renderBulten() {
       const lFilt = $("bultenLig").value;
@@ -1130,7 +1169,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-21-v33";
+    const BULTEN_VER = "2026-12-21-v34";
 
     function loadCustomState() {
       try {
@@ -3239,6 +3278,15 @@
           <div id="mdProbContent" class="mt-2"></div>
         </div>
 
+        <!-- Kart 1.5: Korner Analizi (2026/2027) -->
+        <div id="mdCornerCard" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold tracking-wide text-cyan-300 uppercase">⛳ Korner Analizi (2026/2027)</h3>
+            <span id="mdCornerTotalBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30"></span>
+          </div>
+          <div id="mdCornerContent" class="text-xs text-slate-300"></div>
+        </div>
+
         <!-- Kart 2: Maç Önü Arşiv İstatistikleri -->
         <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
           <div class="flex items-center justify-between mb-2.5">
@@ -3521,6 +3569,36 @@
       };
       updCd();
       mdCountdownTimer = setInterval(updCd, 1000);
+
+      // Kart 1.5: Korner Analizi
+      const ccBox = document.getElementById("mdCornerContent");
+      const ccBadge = document.getElementById("mdCornerTotalBadge");
+      if (ccBox && typeof window.getMatchCornerSummary === "function") {
+        const cs = window.getMatchCornerSummary(item[2]);
+        if (cs.hv !== null || cs.av !== null) {
+          if (ccBadge) ccBadge.textContent = cs.tot !== null ? `Top ~${cs.tot.toFixed(1)}` : "Sezon Ort.";
+          const renderSide = (label, data, isHome) => {
+            if (!data) return `<div class="rounded-xl bg-slate-950/60 border border-slate-800 p-2.5 text-slate-500"><div class="text-[11px] font-semibold text-slate-300 mb-1 truncate">${label}</div>Veri yok</div>`;
+            const split = (data[1] !== null && data[2] !== null)
+              ? `<div class="text-[10px] text-slate-400 mt-0.5">Ev: ${data[1].toFixed(1)} · Dep: ${data[2].toFixed(1)}</div>` : "";
+            const overs = (data[3] !== null)
+              ? `<div class="flex flex-wrap gap-1 mt-1.5 text-[10px]">
+                   <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">3.5+ %${data[3]}</span>
+                   <span class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">4.5+ %${data[4]}</span>
+                   <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300">5.5+ %${data[5]}</span>
+                 </div>` : "";
+            return `<div class="rounded-xl bg-slate-950/60 border border-slate-800 p-2.5">
+              <div class="text-[11px] font-semibold text-slate-200 truncate">${label}</div>
+              <div class="text-xl font-black text-cyan-300 font-mono leading-tight mt-0.5">${data[0].toFixed(1)} <span class="text-[10px] font-normal text-slate-400">kor/maç</span></div>
+              ${split}${overs}
+            </div>`;
+          };
+          ccBox.innerHTML = `<div class="grid grid-cols-2 gap-2">${renderSide(home, cs.hc, true)}${renderSide(away, cs.ac, false)}</div>`;
+        } else {
+          if (ccBadge) ccBadge.textContent = "—";
+          ccBox.innerHTML = `<span class="text-slate-500">Bu takımlar için korner ortalaması henüz eklenmedi.</span>`;
+        }
+      }
 
       // Kart 1: Marjdan arındırılmış olasılık barı
       const probBox = document.getElementById("mdProbContent");
@@ -3808,6 +3886,10 @@
                     <span class="text-sky-300 font-bold">${av[2].toFixed(2)}</span>
                   </div>`
                 : `<span class="text-[10px] text-slate-500 px-1.5 py-0.5 rounded bg-slate-950/50 border border-slate-800">Detay</span>`;
+              const cs = (typeof window.getMatchCornerSummary === "function") ? window.getMatchCornerSummary(r[2]) : null;
+              const cornerChip = (cs && (cs.hv !== null || cs.av !== null))
+                ? `<div class="text-[9px] font-mono text-cyan-300/90 leading-tight">⛳ ${cs.hv !== null ? cs.hv.toFixed(1) : "-"} · ${cs.av !== null ? cs.av.toFixed(1) : "-"}${cs.tot !== null ? ` <span class="text-amber-300 font-bold">(${cs.tot.toFixed(1)})</span>` : ""}</div>`
+                : "";
               const isFav = favSet.has(r[2]);
               return `<div class="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-800/40 transition">
                 <div class="w-10 shrink-0 text-center border-r border-slate-800 pr-2">
@@ -3825,7 +3907,7 @@
                   </div>
                 </button>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-cidx="${idx}" class="bcard-open cursor-pointer">${oddsHtml}</button>
+                  <button type="button" data-cidx="${idx}" class="bcard-open cursor-pointer"><div class="flex flex-col items-end gap-0.5">${oddsHtml}${cornerChip}</div></button>
                   <button type="button" data-fav="${r[2].replace(/"/g, "&quot;")}" class="bfav-btn text-base leading-none px-1 cursor-pointer ${isFav ? "text-amber-400" : "text-slate-600 hover:text-amber-300"}" title="Favori">${isFav ? "★" : "☆"}</button>
                 </div>
               </div>`;
