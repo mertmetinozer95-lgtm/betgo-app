@@ -115,7 +115,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
-            <span id="bultenDateBadge" class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/20 text-emerald-300">CANLI BÜLTEN • 17–23.12.2026</span>
+            <span id="bultenDateBadge" class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-500/20 text-emerald-300">CANLI BÜLTEN • 17–24.12.2026</span>
             <h2 class="text-base sm:text-lg font-bold text-white">Haftalık Bülten • 16–21 Aralık (Bet365)</h2>
           </div>
           <p class="text-xs text-slate-400 mt-0.5">Herhangi bir maçta <strong class="text-sky-300">Analiz Et</strong> butonuna bas; Avrupa Piyasası oranlarını 23.280 maçlık Bet365 &amp; Pinnacle arşiviyle karşılaştırıp istatistiksel tahmin çıkarsın.</p>
@@ -240,7 +240,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 23.12.2026 • v36</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded bg-sky-500/20 text-sky-300">İDDAA BÜLTENİ • 24.12.2026 • v37</span>
               <h3 class="text-sm sm:text-base font-bold text-white">🇹🇷 İddaa Programı &amp; Oranları (MBS • MS • 2.5 • KG)</h3>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Günün resmi İddaa oranları; oranlara veya <b>+ Kupon</b> butonuna basarak Kupon Simülatörüne ekleyebilirsin.</p>
@@ -869,7 +869,7 @@
       document.querySelectorAll(".mkt-tab").forEach(b => b.className = b.getAttribute("data-market")===activeMarket ? "mkt-tab px-2.5 py-1 text-xs rounded-md bg-sky-500 text-slate-950 font-semibold" : "mkt-tab px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300");
       renderRanges(getFiltered());
     }));
-    const BULTEN = [["23.12 13:00", "Türkiye Kupası", "Bandırmaspor - Gençlerbirliği", null, null, null, null, null], ["23.12 15:00", "Türkiye Kupası", "Sivasspor - Samsunspor", null, null, null, null, null], ["23.12 16:00", "Türkiye Kupası", "Erzurumspor FK - Antalyaspor", null, null, null, null, null], ["23.12 17:00", "Türkiye Kupası", "Fatih Karagümrük - Çaykur Rizespor", null, null, null, null, null], ["23.12 19:00", "Türkiye Kupası", "Alanyaspor - 1461 Trabzon FK", null, null, null, null, null], ["23.12 20:30", "Türkiye Kupası", "Galatasaray - Muş Spor Kulübü", null, null, null, null, null]];
+    const BULTEN = [["24.12 13:00", "Türkiye Kupası", "Gaziantep FK - Balıkesirspor", null, null, null, null, null], ["24.12 15:00", "Türkiye Kupası", "Keçiörengücü - Kocaelispor", null, null, null, null, null], ["24.12 17:00", "Türkiye Kupası", "Göztepe - Çorum FK", null, null, null, null, null], ["24.12 19:00", "Türkiye Kupası", "Trabzonspor - Sebat Gençlik Spor", null, null, null, null, null], ["24.12 20:30", "Türkiye Kupası", "Beşiktaş - Eskişehirspor", null, null, null, null, null]];
     const bultenLigler = [...new Set(BULTEN.map(x => x[1]))];
     bultenLigler.forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = l; $("bultenLig").appendChild(o); });
     bultenLigler.forEach(l => { if ($("nesineLig")) { const o = document.createElement("option"); o.value = l; o.textContent = l; $("nesineLig").appendChild(o); } });
@@ -1169,7 +1169,7 @@
     const STORAGE_KEY_LIVE_DATE = "futbol_dashboard_live_date_v1";
     const STORAGE_KEY_EXTRA_MATCHES = "futbol_dashboard_extra_matches_v1";
     const STORAGE_KEY_BULTEN_VER = "futbol_dashboard_bulten_ver_v1";
-    const BULTEN_VER = "2026-12-23-v36";
+    const BULTEN_VER = "2026-12-24-v37";
 
     function loadCustomState() {
       try {
